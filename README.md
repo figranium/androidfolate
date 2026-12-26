@@ -10,7 +10,9 @@
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><strong>Apache 2.0 License</strong></a>
 </p>
 
-**AndroidFolate** *(Upcoming — January 2027)* is a dedicated, on-device neural UI element ranker built for autonomous Android automation within tight mobile memory constraints (**6 GB physical RAM minimum / 8 GB+ recommended** on physical devices, plus **host-offloaded inference support** for desktop emulators). Fine-tuned from [`google/electra-large-discriminator`](https://huggingface.co/google/electra-large-discriminator) (`335M` parameters) as a discriminative cross-encoder on multi-framework Android accessibility trees and quantized to **INT8 (~335 MB)**, AndroidFolate runs via **LiteRT** with hardware NPU acceleration across **Google Tensor**, **Qualcomm Hexagon**, **Samsung Exynos**, and **MediaTek APU**—and executes directly on desktop host accelerators when grounding trees dumped from emulated Android sessions without requiring PyTorch or `transformers` at inference time.
+> **Development deferred:** AndroidFolate has been postponed indefinitely. There is no fixed development or release timeframe. The project has not been canceled; the specifications below describe the planned design and may change.
+
+**AndroidFolate** is a dedicated, on-device neural UI element ranker built for autonomous Android automation within tight mobile memory constraints (**6 GB physical RAM minimum / 8 GB+ recommended** on physical devices, plus **host-offloaded inference support** for desktop emulators). Fine-tuned from [`google/electra-large-discriminator`](https://huggingface.co/google/electra-large-discriminator) (`335M` parameters) as a discriminative cross-encoder on multi-framework Android accessibility trees and quantized to **INT8 (~335 MB)**, AndroidFolate runs via **LiteRT** with hardware NPU acceleration across **Google Tensor**, **Qualcomm Hexagon**, **Samsung Exynos**, and **MediaTek APU**—and executes directly on desktop host accelerators when grounding trees dumped from emulated Android sessions without requiring PyTorch or `transformers` at inference time.
 
 AndroidFolate acts as a fast, zero-hallucination UI grounding engine for single-step Android actions (`click`, `type`, `scroll`, `long_click`) across **Native Android Views / Jetpack Compose**, **React Native**, **Flutter**, and embedded **WebViews**. For a turnkey desktop CLI and emulator automation harness (AVD discovery, compact tree snapshots, session management, and action execution), see **[Frowse](https://github.com/figranium/frowse)** (`AndroidDriver`).
 
@@ -62,7 +64,7 @@ Physical devices lacking a transformer-capable NPU or falling below the usable m
 
 ## Planned Usage
 
-Model weights (`figranium/androidfolate` on Hugging Face), serialization utilities, and LiteRT NPU inference bindings will be published for the **January 2027** release:
+Model weights (`figranium/androidfolate` on Hugging Face), serialization utilities, and LiteRT NPU inference bindings are not yet released. The following is the planned download command once available:
 
 ```bash
 hf download figranium/androidfolate --local-dir ./androidfolate-int8
@@ -72,7 +74,7 @@ For end-to-end CLI automation on desktop emulators or ADB-connected devices, use
 
 ## Framework-Stratified Evaluation
 
-*Weights and benchmark results will be published upon the January 2027 release.*
+*Weights and benchmark results are pending; no release date is scheduled.*
 
 | Split | UI Framework | Steps | Avg Candidates | Top-1 | Top-3 | Top-5 | MRR | NPU Latency |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
